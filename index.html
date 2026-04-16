@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surabaya Keren</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: white;
+}
+
+/* NAVBAR */
+.navbar {
+    background: linear-gradient(90deg, red, black);
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    margin: 0 10px;
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    color: red;
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    padding: 40px;
+    background: #222;
+}
+
+/* CONTAINER */
+.container {
+    padding: 20px;
+}
+
+/* CARD */
+.card {
+    background: #1e1e1e;
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 5px solid red;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* PAGE */
+.page {
+    display: none;
+    animation: fade 0.4s ease;
+}
+
+@keyframes fade {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+/* GAMBAR */
+img {
+    width: 100%;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div>🦈 Surabaya</div>
+    <div>
+        <a href="#" onclick="showPage('home')">Home</a>
+        <a href="#" onclick="showPage('kota')">Kota</a>
+        <a href="#" onclick="showPage('wisata')">Wisata</a>
+        <a href="#" onclick="showPage('profil')">Profil</a>
+        <a href="kota.html">Ke halaman kuliner</a>
+        <a href="baju.html">halaman baju</a>
+    </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+    <h1>Selamat Datang di Surabaya</h1>
+</div>
+
+<!-- CONTENT -->
+
+<!-- HOME -->
+<div id="home" class="page">
+    <div class="card">
+        <h2>Home</h2>
+        <p>Selamat datang di website Surabaya.</p>
+    </div>
+</div>
+
+<!-- KOTA -->
+<div id="kota" class="page">
+    <div class="card">
+        <h2>Kota Surabaya</h2>
+        <p>Surabaya adalah kota terbesar kedua di Indonesia dan dikenal sebagai Kota Pahlawan.</p>
+    </div>
+</div>
+
+<!-- WISATA -->
+<div id="wisata" class="page">
+    <div class="card">
+        <h2>Tugu Pahlawan</h2>
+        <p>Ikon sejarah perjuangan rakyat Surabaya.</p>
+        <img src="tugu.jpeg" alt="Tugu Pahlawan">
+    </div>
+</div>
+
+<!-- PROFIL -->
+<div id="profil" class="page">
+    <div class="card">
+        <h2>Profil</h2>
+        <p>Nama: Sultan Banyu</p>
+        <p>Kelas: XRPL</p>
+    </div>
+</div>
+
+<!-- SCRIPT -->
+<script>
+function showPage(page) {
+    let pages = document.querySelectorAll(".page");
+
+    pages.forEach(p => {
+        p.style.display = "none";
+    });
+
+    document.getElementById(page).style.display = "block";
+}
+
+// tampilkan HOME saat pertama kali dibuka
+window.onload = function() {
+    showPage("home");
+};
+</script>
+
+</body>
+</html>
